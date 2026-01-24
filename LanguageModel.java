@@ -36,12 +36,12 @@ public class LanguageModel {
     {
         String window = "";
         char c;
-        In in = new In(fileName); // 
+        In in = new In(fileName); 
 
-        for (int i = 0; i < windowLength; i++) {
-            if (!in.isEmpty()) {
+        for (int i = 0; i < windowLength; i++) 
+        {
+            if (!in.isEmpty()) 
                 window += in.readChar();
-            }
         }
         while (!in.isEmpty()) 
         {
@@ -112,22 +112,20 @@ public class LanguageModel {
     {
         if (initialText.length() < windowLength) 
             return initialText;
+    String window = initialText.substring(initialText.length() - windowLength);
+    String generatedText = initialText; 
+    int limit = initialText.length() + textLength;
 
-        String window = initialText.substring(initialText.length() - windowLength);
-        StringBuilder generatedText = new StringBuilder(initialText);
-
-        // לולאת היצירה עד שמגיעים לאורך הרצוי [cite: 232]
-        while (generatedText.length() < textLength) 
-        {
-            List probs = CharDataMap.get(window);
-            if (probs == null) 
-                break;
-            char c = getRandomChar(probs);
-            generatedText.append(c);
-            window = generatedText.substring(generatedText.length() - windowLength);
-        }
-
-        return generatedText.toString();
+    while (generatedText.length() < limit) 
+    {
+        List probs = CharDataMap.get(window);
+        if (probs == null) 
+            break;
+        char c = getRandomChar(probs);
+        generatedText += c;   
+        window = generatedText.substring(generatedText.length() - windowLength);
+    }
+    return generatedText;
 	}
 
     /** Returns a string representing the map of this language model. */
